@@ -1,10 +1,16 @@
 from PyQt5.QtCore import Qt
 from PyQt5.QtWidgets import QApplication, QWidget, QPushButton, QLabel, QLineEdit, QTextEdit, QListWidget, QInputDialog, QHBoxLayout, QVBoxLayout, QFormLayout
 
+
+
+
 import json
 import os
 app = QApplication([])
 notes = []
+
+
+
 
 STYLE = """
     QWidget {
@@ -22,6 +28,9 @@ STYLE = """
         selection-background-color: #B84528;
     }
 
+
+
+
     QLineEdit {
         background-color: #470F04;
         color: #D45A44;
@@ -29,6 +38,9 @@ STYLE = """
         border-radius: 6px;
         selection-background-color: #B84528;
     }
+
+
+
 
     QLineEdit:focus {
         border: 2px solid #FF3200;
@@ -48,6 +60,9 @@ STYLE = """
         background-color: #A84528;
         color: #D45A74;
     }
+
+
+
 
     QListWidget::item:hover:!:selected {
         background-color: #B84521;
@@ -78,11 +93,20 @@ STYLE = """
 
 
 
+
+
+
+
+
+
+
+
+
 with open("notes_data.json", "w") as file:
     json.dump(notes, file)
 notes_win = QWidget()
 notes_win.setWindowTitle("Smart Notes")
-notes_win.resize(900, 600) 
+notes_win.resize(900, 600)
 notes_win.setStyleSheet(STYLE)
 #1
 list_notes = QListWidget()
@@ -105,6 +129,9 @@ layout_notes = QHBoxLayout()
 col_1 = QVBoxLayout()
 col_1.addWidget(field_text)
 
+
+
+
 col_2 = QVBoxLayout()
 col_2.addWidget(list_notes_label)
 col_2.addWidget(list_notes)
@@ -112,23 +139,47 @@ row_1 = QHBoxLayout()
 row_1.addWidget(button_notes_create)
 row_1.addWidget(button_notes_delete)
 
+
+
+
 col_2.addLayout(row_1)
 col_2.addWidget(button_notes_save)
+
+
+
 
 col_2.addWidget(list_tags_label)
 col_2.addWidget(list_tags)
 col_2.addWidget(field_tag)
 
+
+
+
 row_2 = QHBoxLayout()
 row_2.addWidget(button_tag_create)
 row_2.addWidget(button_tag_delete)
 
+
+
+
 col_2.addLayout(row_2)
 col_2.addWidget(button_tag_search)
+
+
+
 
 layout_notes.addLayout(col_1, stretch=2)
 layout_notes.addLayout(col_2, stretch=1)
 notes_win.setLayout(layout_notes)
+
+
+
+
+
+
+
+
+
 
 
 
@@ -147,13 +198,19 @@ def load_notes():
             list_notes.addItem(name)
         index += 1
 
+
+
+
 def save_all_notes():
     for i, note in enumerate(notes):
         with open(f"{i}.txt", "w", encoding="utf-8") as file:
             file.write(note[0] + "\n")
             file.write(note[1] + "\n")
             file.write(" ".join(note[2]) + "\n")
-                
+               
+
+
+
 
 def show_note():
     key = list_notes.selectedItems()[0].text()
@@ -164,15 +221,24 @@ def show_note():
             list_tags.addItems(note[2])
 list_notes.itemClicked.connect(show_note)
 
+
+
+
 def add_note():
     note_name, ok = QInputDialog.getText(notes_win, "Добавить заметку", "Название заметки:")
-    if ok and note_name != "": 
+    if ok and note_name != "":
         note = [note_name, "", []]
         notes.append(note)
         list_notes.addItem(note_name)
         save_all_notes()
 
+
+
+
 button_notes_create.clicked.connect(add_note)
+
+
+
 
 def save_note():
     if list_notes.selectedItems():
@@ -183,6 +249,9 @@ def save_note():
                 break
         save_all_notes()
 button_notes_save.clicked.connect(save_note)
+
+
+
 
 def del_note():
     if list_notes.selectedItems():
@@ -203,7 +272,13 @@ def del_note():
             list_notes.addItem(note[0])
         save_all_notes()
 
+
+
+
 button_notes_delete.clicked.connect(del_note)
+
+
+
 
 def add_tag():
     if list_notes.selectedItems():
@@ -216,7 +291,16 @@ def add_tag():
             save_all_notes()
 
 
+
+
+
+
+
+
 button_tag_create.clicked.connect(add_tag)
+
+
+
 
 def del_tag():
     if list_tags.selectedItems():
@@ -231,6 +315,9 @@ def del_tag():
                 list_tags.addItems(note[2])
         save_all_notes()
 button_tag_delete.clicked.connect(del_tag)
+
+
+
 
 def search_tag():
     tag = field_tag.text()
@@ -251,11 +338,33 @@ def search_tag():
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+load_notes()
 notes_win.show()
-
-with open("notes_data.json", "r") as file:
-    note = json.load(file)
-list_notes.addItems(note)
-
 app.exec_()
+
+
+
+
+
+
+
+
+
+
+
+
+
 
